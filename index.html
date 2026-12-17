@@ -89,8 +89,10 @@
 <button class="chat" aria-label="Ask about Nithin" aria-controls="assistant" aria-expanded="false"><i data-i="messages-square"></i></button>
 <aside id="assistant" hidden aria-label="Portfolio assistant">
 <div class="row"><i data-i="sparkles"></i> Ask about Nithin<button aria-label="Close assistant" class="round"><i data-i="x"></i></button></div>
-<div role="log" id="log"><p>I answer questions from Nithin’s portfolio on this device. What would you like to know?</p></div>
+<small class="notice">Questions and up to two recent exchanges go to OpenAI when available. Avoid sharing private details.</small>
+<div role="log" id="log"><p>Ask about Nithin’s work, skills or education. For example, how did he use Django at Bluestock?</p></div>
 <div class="row prompts"><button>Skills</button><button>Projects</button><button>Internships</button></div>
-<form id="ask"><input aria-label="Ask a question" placeholder="Ask about Nithin…" required maxlength="240"><button aria-label="Ask" class="round"><i data-i="send"></i></button></form></aside>
+<form id="ask"><input aria-label="Ask a question" placeholder="Ask about Nithin…" required maxlength="400"><button aria-label="Ask" class="round"><i data-i="send"></i></button></form>
+<button id="clearChat" hidden>Clear conversation</button></aside>
 <dialog aria-labelledby="title"><button class="round close" aria-label="Close project"><i data-i="x"></i></button><div id="detail"></div></dialog>
 </body></html>

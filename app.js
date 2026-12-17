@@ -134,14 +134,48 @@ document.addEventListener('keydown',e=>{
     if($('nav').classList.contains('open')){menu(false);$('#menu').focus()}
   }
 })
-function ask(q){
-  if(!q.trim())return
-  for(const s of [q,answer(q)]){
-    const p=document.createElement('p');p.textContent=s;$('#log').append(p)
-  }
-  $('#log').scrollTop=$('#log').scrollHeight
+const historyTurns=[]
+const log=$('#log')
+const greeting=log.firstElementChild
+const chatControls=all('#ask button,.prompts button,#clearChat')
+$('#clearChat').onclick=()=>{
+  historyTurns.length=0
+  log.replaceChildren(greeting)
+  $('#clearChat').hidden=true
+  $('#ask input').focus()
 }
-$('#ask').onsubmit=e=>{e.preventDefault();ask($('#ask input').value);e.target.reset()}
+async function ask(raw){
+  const question=raw.trim()
+  if(!question||$('#ask button').disabled)return
+  chatControls.forEach(b=>b.disabled=true)
+  $('#ask input').value=''
+  const user=document.createElement('p')
+  const reply=document.createElement('p')
+  user.textContent=question
+  reply.textContent='Checking Nithin’s background…'
+  log.append(user,reply)
+  log.scrollTop=log.scrollHeight
+  try{
+    if(location.protocol==='file:')throw Error()
+    const response=await fetch('/api/chat',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({question,history:historyTurns}),signal:AbortSignal.timeout(18000)
+    })
+    if(!response.ok)throw Error()
+    const data=await response.json()
+    if(!data.answer?.trim())throw Error()
+    reply.textContent=data.answer
+    historyTurns.push({question,answer:data.answer})
+    if(historyTurns.length>2)historyTurns.shift()
+  }catch{
+    reply.textContent='AI unavailable · Local answer\n'+answer(question)
+  }finally{
+    chatControls.forEach(b=>b.disabled=false)
+    $('#clearChat').hidden=false
+    log.scrollTop=log.scrollHeight
+  }
+}
+$('#ask').onsubmit=e=>{e.preventDefault();ask($('#ask input').value)}
 all('.prompts button').forEach(b=>b.onclick=()=>ask(b.textContent))
 const contact=$('#contactForm')
 contact.oninput=()=>{$('#draft').hidden=true;$('#status').textContent=''}

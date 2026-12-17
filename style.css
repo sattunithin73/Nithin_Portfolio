@@ -130,6 +130,9 @@ aside .round{margin-left:auto;flex:none}
 #log p:nth-child(even){background:var(--tint);color:var(--ink)}
 #ask{margin-top:15px}
 #ask input{margin:0}
+#log p{white-space:pre-wrap}
+.notice,#clearChat{font-size:12px;color:var(--muted);margin-top:10px}
+#assistant button:disabled{opacity:.55;cursor:wait}
 dialog{width:min(680px,92vw);max-height:86dvh;overflow:auto;padding:32px}
 dialog::backdrop{background:#060e23aa}
 .close{float:right}
